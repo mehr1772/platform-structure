@@ -3,6 +3,12 @@
   "main": "src/entry.js",
   "compatibility_date": "2026-01-01",
   "workers_dev": true,
+  "kv_namespaces": [
+    {
+      "binding": "BUNDLE_KV",
+      "id": "3152ca69e1ec4787b69409537cff0aab"
+    }
+  ],
   "durable_objects": {
     "bindings": [
       {
@@ -18,6 +24,7 @@
     }
   ],
   "vars": {
+    "SHORT_HOST": "platform-alias.mehr1772.workers.dev",
     "PRIMARY_MODEL": "gemini-3.5-flash-lite",
     "RATE_LIMIT_PER_MIN": "25"
   }

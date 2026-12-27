@@ -343,6 +343,19 @@ async function callGeminiSolve(env, { textPrompt, imageBase64, mimeType }) {
 export async function handleRequest(request, env) {
   const url = new URL(request.url);
 
+  if (url.pathname === "/" && request.method === "GET") {
+    const pool = ApiKeyPool.fromEnv(env);
+    return new Response(
+      `<!doctype html><html lang="en"><head><meta charset="utf-8"/><meta name="viewport" content="width=device-width,initial-scale=1"/><title>Platform Backend</title>` +
+        `<style>body{font-family:system-ui,sans-serif;background:#0b1120;color:#e2e8f0;padding:32px;max-width:680px;margin:0 auto}a{color:#60a5fa}code{background:#1e293b;padding:2px 6px;border-radius:4px}</style>` +
+        `</head><body><h1>Platform Backend Active</h1>` +
+        `<p>Model: <code>${env?.PRIMARY_MODEL || DEFAULT_MODEL}</code> | Keys: <code>${pool.size}</code></p>` +
+        `<ul><li><a href="/admin">Admin Panel (/admin)</a></li><li><a href="/health">Health JSON (/health)</a></li><li><a href="/bundle.zip">Client Bundle (/bundle.zip)</a></li></ul>` +
+        `</body></html>`,
+      { status: 200, headers: { "Content-Type": "text/html; charset=utf-8" } },
+    );
+  }
+
   if (url.pathname === "/health" && request.method === "GET") {
     const pool = ApiKeyPool.fromEnv(env);
     return json({
@@ -351,6 +364,25 @@ export async function handleRequest(request, env) {
       model: env?.PRIMARY_MODEL || DEFAULT_MODEL,
       keys_configured: pool.size,
       timestamp: new Date().toISOString(),
+    });
+  }
+
+  if ((url.pathname === "/bundle.zip" || url.pathname === "/runtime.zip") && (request.method === "GET" || request.method === "HEAD")) {
+    if (!env?.BUNDLE_KV) {
+      return json({ ok: false, error: "BUNDLE_KV is not configured" }, 404);
+    }
+    const key = url.pathname.slice(1);
+    const bytes = await env.BUNDLE_KV.get(key, { type: "arrayBuffer" });
+    if (!bytes) {
+      return json({ ok: false, error: `${key} not uploaded` }, 404);
+    }
+    return new Response(request.method === "HEAD" ? null : bytes, {
+      status: 200,
+      headers: {
+        "Content-Type": "application/zip",
+        "Content-Length": String(bytes.byteLength),
+        "Content-Disposition": `attachment; filename="${key}"`,
+      },
     });
   }
 
