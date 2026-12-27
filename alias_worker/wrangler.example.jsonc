@@ -1,0 +1,12 @@
+{
+  // Optional short-domain alias Worker template.
+  "name": "<YOUR_ALIAS_WORKER_NAME>",
+  "main": "src/index.js",
+  "compatibility_date": "2026-01-01",
+  "services": [
+    {
+      "binding": "BACKEND",
+      "service": "<YOUR_BACKEND_WORKER_NAME>"
+    }
+  ]
+}

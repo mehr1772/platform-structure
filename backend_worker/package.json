@@ -1,0 +1,10 @@
+{
+  "name": "platform-backend-template",
+  "version": "0.0.0-template",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "start": "node src/local_server.js",
+    "test": "echo Template only — no tests configured"
+  }
+}

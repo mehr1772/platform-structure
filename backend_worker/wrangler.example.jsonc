@@ -1,0 +1,41 @@
+{
+  // Template configuration only — replace all placeholders before any real deployment.
+  "name": "<YOUR_WORKER_NAME>",
+  "main": "src/entry.js",
+  "compatibility_date": "2026-01-01",
+  "workers_dev": false,
+  "routes": [
+    {
+      "pattern": "<YOUR_DOMAIN>/*",
+      "zone_name": "<YOUR_DOMAIN>"
+    }
+  ],
+  "kv_namespaces": [
+    {
+      "binding": "BUNDLE_KV",
+      "id": "<YOUR_KV_NAMESPACE_ID>"
+    }
+  ],
+  "durable_objects": {
+    "bindings": [
+      {
+        "name": "COORDINATOR",
+        "class_name": "PathwayCoordinator"
+      }
+    ]
+  },
+  "migrations": [
+    {
+      "tag": "v1",
+      "new_sqlite_classes": ["PathwayCoordinator"]
+    }
+  ],
+  "vars": {
+    "BACKEND_ORIGIN": "https://example.invalid",
+    "FALLBACK_ORIGIN": "https://fallback.example.invalid",
+    "SHORT_HOST": "example.invalid",
+    "ANDROID_APP_PACKAGE": "com.example.admin",
+    "ANDROID_CERT_SHA256": "<YOUR_RELEASE_CERT_SHA256>",
+    "RATE_LIMIT_PER_MIN": "25"
+  }
+}

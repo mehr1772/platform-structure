@@ -1,0 +1,16 @@
+.env
+*.p12
+*.jks
+keystore.properties
+runtime/
+node_modules/
+.wrangler/
+.gradle/
+build/
+__pycache__/
+*.zip
+*.apk
+*.aab
+*.log
+web_config.json
+.local_state.json
