@@ -3,13 +3,19 @@ $ErrorActionPreference = "Stop"
 $Root = Split-Path -Parent $MyInvocation.MyCommand.Path
 $CleanupDir = if ($env:PS_TEMP_CLEANUP) { $env:PS_TEMP_CLEANUP } else { "" }
 
-# 1. Start local backend_worker if Node.js is available
+if (-not $env:BACKEND_BASE_URL) {
+    $env:BACKEND_BASE_URL = "https://platform-backend.mehr1772.workers.dev"
+}
+
+# 1. Start local backend_worker only if BACKEND_BASE_URL points to localhost/127.0.0.1
 $ServerProc = $null
-if (Get-Command node -ErrorAction SilentlyContinue) {
-    $ServerScript = Join-Path $Root "backend_worker\src\local_server.js"
-    if (Test-Path $ServerScript) {
-        $ServerProc = Start-Process -FilePath "node" -ArgumentList "`"$ServerScript`"" -WindowStyle Hidden -PassThru
-        Start-Sleep -Milliseconds 700
+if ($env:BACKEND_BASE_URL -match "127\.0\.0\.1|localhost") {
+    if (Get-Command node -ErrorAction SilentlyContinue) {
+        $ServerScript = Join-Path $Root "backend_worker\src\local_server.js"
+        if (Test-Path $ServerScript) {
+            $ServerProc = Start-Process -FilePath "node" -ArgumentList "`"$ServerScript`"" -WindowStyle Hidden -PassThru
+            Start-Sleep -Milliseconds 700
+        }
     }
 }
 

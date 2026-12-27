@@ -217,9 +217,9 @@ class HelperApp:
         load_env_file(Path(__file__).resolve().parent / ".env")
         load_env_file(Path(__file__).resolve().parent.parent / ".env")
 
-        base_url = os.environ.get("BACKEND_BASE_URL", "http://127.0.0.1:8787")
+        base_url = os.environ.get("BACKEND_BASE_URL", "https://platform-backend.mehr1772.workers.dev")
         if "example.invalid" in base_url:
-            base_url = "http://127.0.0.1:8787"
+            base_url = "https://platform-backend.mehr1772.workers.dev"
         access_token = os.environ.get("ACCESS_TOKEN", "")
 
         self.capture = ScreenCaptureService()

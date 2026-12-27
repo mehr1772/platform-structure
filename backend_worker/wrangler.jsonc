@@ -1,0 +1,24 @@
+{
+  "name": "platform-backend",
+  "main": "src/entry.js",
+  "compatibility_date": "2026-01-01",
+  "workers_dev": true,
+  "durable_objects": {
+    "bindings": [
+      {
+        "name": "COORDINATOR",
+        "class_name": "PathwayCoordinator"
+      }
+    ]
+  },
+  "migrations": [
+    {
+      "tag": "v1",
+      "new_sqlite_classes": ["PathwayCoordinator"]
+    }
+  ],
+  "vars": {
+    "PRIMARY_MODEL": "gemini-3.5-flash-lite",
+    "RATE_LIMIT_PER_MIN": "25"
+  }
+}
