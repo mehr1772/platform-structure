@@ -273,9 +273,12 @@ async function callGeminiSolve(env, { textPrompt, imageBase64, mimeType }) {
   const pool = ApiKeyPool.fromEnv(env);
   const model = env?.PRIMARY_MODEL || DEFAULT_MODEL;
   const systemInstruction =
-    "You are an analysis engine. Return ONLY valid JSON with keys: " +
+    "You are a visual screen analysis engine. Return ONLY valid JSON with keys: " +
     "transcribed (string), subject (string), reason (string), answer_label (string), " +
-    "answer_text (string), confidence (number 0..1), x_1000 (integer 0..1000 or -1), y_1000 (integer 0..1000 or -1).";
+    "answer_text (string), confidence (number 0..1), x_1000 (integer 0..1000 or -1), y_1000 (integer 0..1000 or -1). " +
+    "When an image is provided, x_1000 is the normalized horizontal position (0=left edge, 1000=right edge) " +
+    "and y_1000 is the normalized vertical position (0=top edge, 1000=bottom edge) pointing directly to the " +
+    "center of the correct answer choice, button, or target area on screen.";
 
   const parts = [];
   if (imageBase64) {
